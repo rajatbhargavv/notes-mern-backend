@@ -1,0 +1,26 @@
+import express from "express";
+import notesRoutes from "./src/routes/notesRoutes.js";
+import connectDB from "./src/config/db.js";
+import dotenv from "dotenv";
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+console.log('MONGO_URL from env:', process.env.MONGO_URL ? 'present' : 'missing');
+
+app.use(express.json());
+app.use("/api/notes", notesRoutes);
+
+const startServer = async () => {
+    const connected = await connectDB();
+
+    app.listen(PORT, ()=> {
+        console.log(`server is running on port ${PORT}`);
+        if (!connected) {
+            console.log("Server started without a live MongoDB connection. Check the Atlas URL, network access, and IP allowlist.");
+        }
+    });
+};
+
+startServer();
