@@ -1,13 +1,29 @@
 import Note from "../models/Note.js";
 
-export const getNotes = async (req,res)=>{
+export const getNotes = async (_,res)=>{
     // res.send("you got 5 notes");
     try {
-        const notes = await Note.find();
+        const notes = (await Note.find()).sort({createdAt:-1});        // newest first.
         res.status(200).json({"notes": notes});
     } catch (error) {
         console.log("error in fetchinig the notes", error);
         res.status(500).json({"message": "internal server error"});
+    }
+}
+
+export const getNote = async (req,res) => {
+    try {
+        const note = await Note.findById(req.params.id);
+        if(!note) res.status(404).json({
+            "message" : "not found"
+        });
+        res.status(200).json({
+            "message": "note found",
+            "note": note
+        });
+    } catch (error) {
+        console.log("could not load the note", error);
+        res.status(500).json({"message": "could not load the note"});
     }
 }
 

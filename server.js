@@ -10,6 +10,10 @@ const PORT = process.env.PORT || 5000;
 console.log('MONGO_URL from env:', process.env.MONGO_URL ? 'present' : 'missing');
 
 app.use(express.json());
+app.use((req,res,next)=>{
+    console.log(`request method is ${req.method}\nrequest URL is ${req.url}`);
+})
+
 app.use("/api/notes", notesRoutes);
 
 const startServer = async () => {
