@@ -2,6 +2,7 @@ import express from "express";
 import notesRoutes from "./src/routes/notesRoutes.js";
 import connectDB from "./src/config/db.js";
 import dotenv from "dotenv";
+import rateLimiter from "./src/middlewear/rateLimiter.js";
 dotenv.config();
 
 const app = express();
@@ -10,9 +11,11 @@ const PORT = process.env.PORT || 5000;
 console.log('MONGO_URL from env:', process.env.MONGO_URL ? 'present' : 'missing');
 
 app.use(express.json());
-app.use((req,res,next)=>{
-    console.log(`request method is ${req.method}\nrequest URL is ${req.url}`);
-})
+// app.use((req,res,next)=>{
+//     console.log(`request method is ${req.method}\nrequest URL is ${req.url}`);
+// })
+
+app.use(rateLimiter); // Apply the rate limiter middleware to all routes
 
 app.use("/api/notes", notesRoutes);
 
