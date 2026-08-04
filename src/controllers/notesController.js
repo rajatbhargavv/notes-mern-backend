@@ -3,7 +3,7 @@ import Note from "../models/Note.js";
 export const getNotes = async (_,res)=>{
     // res.send("you got 5 notes");
     try {
-        const notes = (await Note.find()).sort({createdAt:-1});        // newest first.
+        const notes = await Note.find().sort({ createdAt: -1 });        // newest first.
         res.status(200).json({"notes": notes});
     } catch (error) {
         console.log("error in fetchinig the notes", error);
