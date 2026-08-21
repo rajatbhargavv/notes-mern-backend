@@ -6,16 +6,19 @@ dotenv.config();
 
 const dummyNotes = [
     {
+        noteID: "NID-" + crypto.randomUUID(),
         title: "Welcome to MERN Notes",
         content: "This is your first dummy note created in the notes_app database! You can view, edit, and manage all your notes seamlessly.",
         tags: ["welcome", "mern", "getting-started"]
     },
     {
+        noteID: "NID-" + crypto.randomUUID(),
         title: "Fullstack API Integration",
         content: "The React frontend communicates with the Express REST API backend over HTTP to perform CRUD operations on MongoDB.",
         tags: ["react", "express", "api"]
     },
     {
+        noteID: "NID-" + crypto.randomUUID(),
         title: "Database Configuration",
         content: "All note records are securely stored and indexed in the notes_app MongoDB database cluster.",
         tags: ["mongodb", "database", "atlas"]

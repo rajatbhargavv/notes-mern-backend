@@ -1,3 +1,4 @@
+import { UUID } from "mongodb";
 import Note from "../models/Note.js";
 
 export const getNotes = async (_, res) => {
@@ -13,7 +14,7 @@ export const getNotes = async (_, res) => {
 
 export const getNote = async (req, res) => {
     try {
-        const note = await Note.findById(req.params.id);
+        const note = await Note.findOne({ "noteID": req.params.id });
         if (!note) return res.status(404).json({
             "message": "not found"
         });
@@ -30,7 +31,8 @@ export const getNote = async (req, res) => {
 export const createNote = async (req, res) => {
     try {
         const { title, content, tags } = req.body;
-        const newNote = new Note({ title, content, tags });
+        const noteID = "NID-" + crypto.randomUUID;
+        const newNote = new Note({ noteID, title, content, tags });
         await newNote.save();
         res.status(201).json({ "message": "note created successfully", note: newNote });
     } catch (error) {
