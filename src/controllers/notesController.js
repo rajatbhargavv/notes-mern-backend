@@ -43,10 +43,10 @@ export const createNote = async (req, res) => {
 
 export const updateNote = async (req, res) => {
     try {
-        const { title, content, tags } = req.body;
-        const updated = await Note.findByIdAndUpdate(
-            req.params.id,
-            { title, content, tags },
+        const { noteID, title, content, tags } = req.body;
+        const updated = await Note.findOneAndUpdate(
+            { noteID },
+            { noteID, title, content, tags },
             { new: true, runValidators: true }
         );
         if (!updated) {
