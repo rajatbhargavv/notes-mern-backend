@@ -72,10 +72,13 @@ export const deleteNote = async (req, res) => {
 
 export const softDelete = async (req, res) => {
     try {
-        const note = await Note.findByIdAndUpdate(
-            req.params.id,
-            { trash }
-        );
+        console.log("hitted the endpoint");
+        const note = await Note.findOneAndUpdate({
+            noteID: req.params.id
+        }, {
+            trash: true
+        });
+        console.log("trashed the note");
         if (!note) {
             return res.status(404).json({ "message": "Note not found" });
         }
